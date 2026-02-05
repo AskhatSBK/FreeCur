@@ -1,0 +1,15 @@
+services:
+  currency-bot:
+    build: .
+    container_name: currency-bot-dev
+    restart: "no"
+    env_file:
+      - .env
+    volumes:
+      # Mount source code for live updates (no rebuild needed)
+      - ./main.py:/app/main.py:ro
+      - ./settings.py:/app/settings.py:ro
+      # Persistent data
+      - ./data:/app/data
+    environment:
+      - TZ=Asia/Almaty

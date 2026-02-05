@@ -1,0 +1,17 @@
+services:
+  currency-bot:
+    build: .
+    container_name: currency-bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    environment:
+      - TZ=Asia/Almaty
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('https://bankffin.kz/api/exchange-rates/getRates', timeout=10)"]
+      interval: 5m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
